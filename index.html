@@ -7978,6 +7978,20 @@ function nameCityCandidates(name, officeCity){
        and the gates reject whichever is not a real market. */
     add(kept[0]);
     if (kept.length > 1) add(kept.join(" "));
+    /* The run's ENDING, last two kept words then the last one: a
+       city carried at the end of the name with no “for / of / in”
+       in front of it — “Just Like Family Home Care Ottawa”, office
+       in Kanata — produced NO candidate at all before this: the
+       preposition pattern missed it, the first word was the brand
+       (“Just”), and the whole run ran past the 3-word cap, so the
+       name-city rule never fired and the report graded the office
+       city instead (live example: that agency came back graded in
+       Kanata, Dec 1, 2026). The pair goes first so a two-word city
+       (“New York”) is tried whole before its tail (“York”); both
+       forms still face the same verification gates, so a brand
+       word sitting at the end of a name invents nothing. */
+    if (kept.length > 1) add(kept.slice(-2).join(" "));
+    add(kept[kept.length - 1]);
   });
   return out.slice(0, 5);
 }
